@@ -17,3 +17,5 @@ JAVA_HOME=/workspace/.questtree-tools/jdk-21.0.9 \
 GRADLE_USER_HOME=/workspace/.questtree-tools/gradle-user-home \
 ./gradlew run
 ```
+
+Этапы разработки, устройство ядра и запуск проверок описаны в [гайде](docs/DEVELOPMENT_GUIDE.md).

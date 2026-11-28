@@ -15,3 +15,24 @@ application {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+
+// Сценарии ядра компилируются отдельно и используют классы приложения.
+sourceSets {
+    coreCheck {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+// Проверка запускает сценарии ядра на стандартной Java без тестовых библиотек.
+tasks.register('coreCheck', JavaExec) {
+    group = 'verification'
+    description = 'Проверяет модель проекта и правила прохождения квестов.'
+    classpath = sourceSets.coreCheck.runtimeClasspath
+    mainClass = 'questtree.core.CoreCheck'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+}
+
+tasks.named('check') {
+    dependsOn 'coreCheck'
+}
