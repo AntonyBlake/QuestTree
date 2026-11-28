@@ -11,8 +11,8 @@ public final class CoreCheck {
 
     /** Запускает сценарии. Параметры командной строки не используются. */
     public static void main(String[] args) {
-        verifyPlaythrough();
-        verifyInvalidGraphs();
+        verifyPlaythrough(); // Проверяет доступность квестов, прогресс и награду.
+        verifyInvalidGraphs(); // Проверяет, что некорректные связи отклоняются.
         System.out.println("Проверки ядра QuestTree пройдены.");
     }
 
@@ -38,16 +38,16 @@ public final class CoreCheck {
         require(run.status("C") == Playthrough.Status.LOCKED, "C должен быть закрыт");
         expectFailure(IllegalStateException.class, () -> run.advance("C", "task", 1));
         require(run.claimReward("C").isEmpty(), "Ранняя выдача награды");
-        run.advance("A", "task", 1);
+        run.advance("A", "task", 1); // Выполняет ручное задание и закрывает первую предпосылку C.
         expectFailure(IllegalArgumentException.class, () -> run.advance("B", "task", 0));
         require(run.advance("B", "task", 2) == 2, "Счётчик B должен сохранить частичный прогресс");
         require(run.status("C") == Playthrough.Status.LOCKED, "Одного завершённого квеста недостаточно");
         require(run.advance("B", "task", 10) == 3, "Счётчик B должен остановиться на цели");
         require(run.progress("C", "task") == 0, "Прогресс одноимённых заданий должен быть раздельным");
         require(run.status("C") == Playthrough.Status.AVAILABLE, "Оба квеста должны открыть C");
-        run.advance("C", "task", 1);
+        run.advance("C", "task", 1); // Выполняет первое из двух обязательных заданий C.
         require(run.status("C") == Playthrough.Status.AVAILABLE, "У C осталось второе задание");
-        run.advance("C", "total", 1);
+        run.advance("C", "total", 1); // Задаёт ненулевой прогресс для проверки сложения у предела long.
         require(run.advance("C", "total", Long.MAX_VALUE) == Long.MAX_VALUE, "Переполнение счётчика C");
         require(run.status("C") == Playthrough.Status.COMPLETED, "C должен завершиться");
         require(run.claimReward("C").equals(Optional.of(reward)), "Награда должна быть доступна");
@@ -83,7 +83,7 @@ public final class CoreCheck {
     /** Проверяет, что действие отклонено исключением ожидаемого типа. */
     private static void expectFailure(Class<? extends RuntimeException> type, Runnable action) {
         try {
-            action.run();
+            action.run(); // Выполняет действие, которое должно быть отклонено.
         } catch (RuntimeException exception) {
             if (type.isInstance(exception)) {
                 return;

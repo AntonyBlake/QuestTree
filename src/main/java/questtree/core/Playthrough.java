@@ -50,8 +50,8 @@ public final class Playthrough {
 
     /** Возвращает накопленный прогресс задания. Для нового задания это ноль. */
     public long progress(String questId, String taskId) {
-        findTask(project.quest(questId), taskId);
-        return progress.getOrDefault(new TaskKey(questId, taskId), 0L);
+        findTask(project.quest(questId), taskId); // Проверяет, что задание с таким ID есть в указанном квесте.
+        return progress.getOrDefault(new TaskKey(questId, taskId), 0L); // Для задания без записи возвращает нулевой прогресс.
     }
 
     /**
@@ -76,13 +76,13 @@ public final class Playthrough {
         // Составной ключ отделяет одноимённые задания разных квестов.
         TaskKey key = new TaskKey(questId, taskId);
         // Ограничиваем прирост до сложения, чтобы поддержать даже цель Long.MAX_VALUE.
-        long current = progress.getOrDefault(key, 0L);
-        long updated = current + Math.min(amount, task.target() - current);
-        progress.put(key, updated);
+        long current = progress.getOrDefault(key, 0L); // Читает накопленное значение до обновления.
+        long updated = current + Math.min(amount, task.target() - current); // Добавляет столько, сколько ещё помещается до цели.
+        progress.put(key, updated); // Сохраняет прогресс для следующего вызова.
 
         if (updated == task.target() && quest.tasks().stream().allMatch(
                 required -> progress.getOrDefault(new TaskKey(questId, required.id()), 0L) == required.target())) {
-            completed.add(questId);
+            completed.add(questId); // Учитывает завершённый квест при открытии зависимых квестов.
         }
         return updated;
     }
@@ -94,8 +94,8 @@ public final class Playthrough {
     public Optional<Reward> claimReward(String questId) {
         // Квест определяет наличие и содержимое локальной награды.
         Quest quest = project.quest(questId);
-        if (completed.contains(questId) && quest.reward().isPresent() && claimed.add(questId)) {
-            return quest.reward();
+        if (completed.contains(questId) && quest.reward().isPresent() && claimed.add(questId)) { // Добавление ID проходит только при первом получении награды.
+            return quest.reward(); // Передаёт полученную награду вызывающему коду.
         }
         return Optional.empty();
     }

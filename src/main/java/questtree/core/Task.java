@@ -29,11 +29,11 @@ public record Task(String id, String title, Kind kind, long target) {
 
     /** Создаёт ручное задание, которое выполняется одной отметкой. */
     public static Task checkmark(String id, String title) {
-        return new Task(id, title, Kind.CHECKMARK, 1);
+        return new Task(id, title, Kind.CHECKMARK, 1); // Одна отметка полностью выполняет это задание.
     }
 
     /** Создаёт счётчик с целевым количеством единиц прогресса. */
     public static Task counter(String id, String title, long target) {
-        return new Task(id, title, Kind.COUNTER, target);
+        return new Task(id, title, Kind.COUNTER, target); // Счётчик завершится, когда накопит заданное значение.
     }
 }

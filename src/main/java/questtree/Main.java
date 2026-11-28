@@ -14,19 +14,19 @@ public final class Main {
 
     /** Передаёт создание окна потоку Swing. Параметры командной строки пока не используются. */
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(Main::showWindow);
+        SwingUtilities.invokeLater(Main::showWindow); // Ставит создание окна в очередь потока событий Swing.
     }
 
     /** Собирает и показывает базовое окно с кнопкой по центру. */
     private static void showWindow() {
         // Главное окно владеет компонентами стартового экрана.
-        JFrame window = new JFrame("QuestTree");
-        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        window.setLayout(new GridBagLayout());
-        window.add(new JButton("Начать"));
-        window.getContentPane().setPreferredSize(new Dimension(480, 320));
-        window.pack();
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        JFrame window = new JFrame("QuestTree"); // Создаёт окно с заголовком QuestTree.
+        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Завершает программу при закрытии главного окна.
+        window.setLayout(new GridBagLayout()); // Удерживает единственный компонент в центре при изменении размера окна.
+        window.add(new JButton("Начать")); // Добавляет кнопку в область содержимого окна.
+        window.getContentPane().setPreferredSize(new Dimension(480, 320)); // Задаёт желаемый размер области содержимого в пикселях.
+        window.pack(); // Рассчитывает размер окна по содержимому с учётом рамки и заголовка.
+        window.setLocationRelativeTo(null); // Помещает окно по центру экрана после расчёта размера.
+        window.setVisible(true); // Показывает настроенное окно пользователю.
     }
 }

@@ -15,6 +15,6 @@ public record Chapter(String id, String title, List<Quest> quests) {
         if (id == null || id.isBlank() || title == null || title.isBlank()) {
             throw new IllegalArgumentException("Главе нужны идентификатор и название");
         }
-        quests = List.copyOf(quests);
+        quests = List.copyOf(quests); // Фиксирует состав и порядок квестов главы.
     }
 }

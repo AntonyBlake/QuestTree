@@ -32,9 +32,9 @@ public final class QuestProject {
             throw new IllegalArgumentException("Проекту нужно название");
         }
         this.title = title;
-        this.chapters = List.copyOf(chapters);
-        questsById = indexQuests(this.chapters);
-        validateDependencies();
+        this.chapters = List.copyOf(chapters); // Фиксирует порядок глав на момент создания проекта.
+        questsById = indexQuests(this.chapters); // Собирает квесты всех глав в одном индексе.
+        validateDependencies(); // Отклоняет проект с отсутствующими ссылками или циклом.
     }
 
     /** Возвращает название проекта. */
@@ -85,16 +85,16 @@ public final class QuestProject {
         // В очередь попадают квесты, все предпосылки которых уже обработаны.
         Deque<String> ready = new ArrayDeque<>();
         for (Quest quest : questsById.values()) {
-            remaining.put(quest.id(), quest.prerequisites().size());
+            remaining.put(quest.id(), quest.prerequisites().size()); // Сохраняет число предпосылок, ожидающих обработки.
             if (quest.prerequisites().isEmpty()) {
-                ready.add(quest.id());
+                ready.add(quest.id()); // Квест без предпосылок можно обработать сразу.
             }
             for (String prerequisite : quest.prerequisites()) {
                 if (!questsById.containsKey(prerequisite)) {
                     throw new IllegalArgumentException(
                             "Квест %s ссылается на неизвестный квест %s".formatted(quest.id(), prerequisite));
                 }
-                dependents.computeIfAbsent(prerequisite, key -> new ArrayList<>()).add(quest.id());
+                dependents.computeIfAbsent(prerequisite, key -> new ArrayList<>()).add(quest.id()); // Запоминает, какие квесты надо проверить после этой предпосылки.
             }
         }
 
@@ -102,11 +102,11 @@ public final class QuestProject {
         int visited = 0;
         while (!ready.isEmpty()) {
             // Квест больше не блокирует свои зависимые узлы.
-            String completed = ready.remove();
-            visited++;
+            String completed = ready.remove(); // Берёт следующий узел, чьи предпосылки уже обработаны.
+            visited++; // Учитывает узел при итоговой проверке на цикл.
             for (String dependent : dependents.getOrDefault(completed, List.of())) {
-                if (remaining.merge(dependent, -1, Integer::sum) == 0) {
-                    ready.add(dependent);
+                if (remaining.merge(dependent, -1, Integer::sum) == 0) { // Снимает одну предпосылку и проверяет, была ли она последней.
+                    ready.add(dependent); // Добавляет узел, готовый к обработке.
                 }
             }
         }

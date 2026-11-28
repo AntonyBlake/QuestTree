@@ -21,10 +21,10 @@ public record Quest(String id, String title, Set<String> prerequisites, List<Tas
         if (id == null || id.isBlank() || title == null || title.isBlank()) {
             throw new IllegalArgumentException("Квесту нужны идентификатор и название");
         }
-        prerequisites = Set.copyOf(prerequisites);
-        tasks = List.copyOf(tasks);
+        prerequisites = Set.copyOf(prerequisites); // Сохраняет неизменяемый набор идентификаторов зависимостей.
+        tasks = List.copyOf(tasks); // Фиксирует порядок заданий и защищает список от изменений извне.
         // Индекс нужен для проверки повторов внутри одного квеста.
-        Set<String> taskIds = tasks.stream().map(Task::id).collect(Collectors.toSet());
+        Set<String> taskIds = tasks.stream().map(Task::id).collect(Collectors.toSet()); // Множество оставляет по одному экземпляру каждого ID.
         if (tasks.isEmpty() || taskIds.size() != tasks.size() || reward == null) {
             throw new IllegalArgumentException("Квесту нужны задания с уникальными ID и заданное поле награды");
         }

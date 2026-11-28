@@ -8,7 +8,7 @@ package questtree.core;
 public record Reward(String title) {
     /** Проверяет, что у награды есть название. */
     public Reward {
-        if (title == null || title.isBlank()) {
+        if (title == null || title.isBlank()) { // Исключает пустую подпись награды в интерфейсе.
             throw new IllegalArgumentException("Награде нужно название");
         }
     }
