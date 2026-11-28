@@ -24,7 +24,7 @@ public final class Main {
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Завершает программу при закрытии главного окна.
         window.setLayout(new GridBagLayout()); // Удерживает единственный компонент в центре при изменении размера окна.
         window.add(new JButton("Начать")); // Добавляет кнопку в область содержимого окна.
-        window.getContentPane().setPreferredSize(new Dimension(480, 320)); // Задаёт желаемый размер области содержимого в пикселях.
+        window.getContentPane().setPreferredSize(new Dimension(1080, 720)); // Задаёт желаемый размер области содержимого в пикселях.
         window.pack(); // Рассчитывает размер окна по содержимому с учётом рамки и заголовка.
         window.setLocationRelativeTo(null); // Помещает окно по центру экрана после расчёта размера.
         window.setVisible(true); // Показывает настроенное окно пользователю.
